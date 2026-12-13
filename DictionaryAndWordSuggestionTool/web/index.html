@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Illustrated Dictionary — Scrapbook &amp; Doodle Edition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Caveat:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Matte paper fiber grain overlay -->
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- =========================================================
+       STAGE 1: FRONT COVER & INTERACTIVE CHOICE HUB
+       ========================================================= -->
+  <div id="front-cover-view" class="front-cover-stage">
+    <div class="cover-desk-wrap">
+      <!-- Layered kraft sheet behind main cover folio -->
+      <div class="cover-backing-sheet" aria-hidden="true"></div>
+
+      <section class="cover-folio" aria-label="Dictionary Front Cover">
+        <!-- Spiral binding along left edge -->
+        <div class="spiral-spine cover-spiral" aria-hidden="true"></div>
+
+        <!-- Washi tape strips holding the cover -->
+        <div class="tape-strip tape-mustard cover-tape-tl" aria-hidden="true"></div>
+        <div class="tape-strip tape-terracotta cover-tape-tr" aria-hidden="true"></div>
+        <div class="tape-strip tape-cobalt cover-tape-br" aria-hidden="true"></div>
+
+        <!-- Top Cover Strip: Edition badge + Circular Rotating Ink Seal -->
+        <div class="cover-top-bar">
+          <div class="edition-tag">
+            <span class="edition-dot" aria-hidden="true"></span>
+            <span>PRINCETON WORDNET 3.0 &bull; FIELD DICTIONARY</span>
+          </div>
+
+          <!-- Circular Library Ink Seal SVG -->
+          <div class="library-seal" aria-hidden="true">
+            <svg viewBox="0 0 110 110" class="seal-svg">
+              <defs>
+                <path id="sealCirclePath" d="M 55, 55 m -36, 0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0"/>
+              </defs>
+              <circle cx="55" cy="55" r="50" fill="#FFFDF7" stroke="#D62828" stroke-width="2.5" stroke-dasharray="5 3"/>
+              <circle cx="55" cy="55" r="26" fill="#E9B44C" stroke="#18181B" stroke-width="2.2"/>
+              <text class="seal-ring-text">
+                <textPath href="#sealCirclePath" startOffset="2%">WORDNET 3.0 &bull; JAVA 17 &bull; LIVE INDEX &bull;</textPath>
+              </text>
+              <path d="M46 55 L52 61 L65 48" fill="none" stroke="#18181B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Hero Cover Grid: Cutout Typography + Animated Illustrated Open Book -->
+        <div class="cover-hero-grid">
+          <div class="cover-hero-copy">
+            <div class="cover-cutout-stack">
+              <div class="cutout-line">
+                <span class="cutout-tile tile-mustard tile-sm">THE</span>
+                <span class="cutout-tile tile-ink tile-lg">ENGLISH</span>
+              </div>
+              <div class="cutout-line">
+                <span class="cutout-tile tile-crimson tile-xl">DICTIONARY</span>
+              </div>
+              <div class="cutout-line">
+                <span class="cutout-amp">&amp;</span>
+                <span class="cutout-tile tile-cobalt tile-md">WORD</span>
+                <span class="cutout-tile tile-terracotta tile-md">TOOL</span>
+              </div>
+            </div>
+
+            <div class="cover-squiggle-wrap" aria-hidden="true">
+              <svg class="cover-squiggle-svg" viewBox="0 0 260 18" fill="none">
+                <path class="draw-stroke-enter" d="M3 10 Q 22 2, 41 10 T 79 10 T 117 10 T 155 10 T 193 10 T 231 10 T 257 9" stroke="#D62828" stroke-width="3" stroke-linecap="round"/>
+              </svg>
+            </div>
+
+            <p class="cover-manifesto">
+              A handcrafted lexical sketchbook connected live to your Java backend.
+              Look up words, trace Trie suggestions, flip A&ndash;Z index pages, or craft your own entries.
+            </p>
+
+            <!-- Live Postage Stamps on Front Cover -->
+            <div class="cover-stamps-row">
+              <div class="postage-stamp stamp-cobalt stamp-slam-1" title="Live distinct words from DictionaryManager">
+                <div class="stamp-inner">
+                  <span class="stamp-label">WORDS</span>
+                  <strong class="stamp-value" id="cover-stat-words">&mdash;</strong>
+                  <span class="stamp-sub">distinct</span>
+                </div>
+                <svg class="stamp-cancel" viewBox="0 0 44 20" fill="none" aria-hidden="true">
+                  <path d="M2 6 Q 12 2, 22 6 T 42 6 M2 13 Q 12 9, 22 13 T 42 13" stroke="#18181B" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+              </div>
+
+              <div class="postage-stamp stamp-green stamp-slam-2" title="Live total meanings/senses from DictionaryManager">
+                <div class="stamp-inner">
+                  <span class="stamp-label">MEANINGS</span>
+                  <strong class="stamp-value" id="cover-stat-meanings">&mdash;</strong>
+                  <span class="stamp-sub">senses</span>
+                </div>
+                <svg class="stamp-cancel" viewBox="0 0 44 20" fill="none" aria-hidden="true">
+                  <path d="M2 6 Q 12 2, 22 6 T 42 6 M2 13 Q 12 9, 22 13 T 42 13" stroke="#18181B" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bespoke Animated Open Dictionary & Doodle Artwork -->
+          <div class="cover-artwork-stage" aria-hidden="true">
+            <svg class="hero-book-svg" viewBox="0 0 420 330" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Desk Shadow beneath open book -->
+              <rect x="44" y="88" width="336" height="206" rx="8" fill="#18181B"/>
+              <!-- Hardcover Crimson Binding -->
+              <rect x="36" y="80" width="336" height="206" rx="8" fill="#D62828" stroke="#18181B" stroke-width="3.5"/>
+              <!-- Kraft Endpapers -->
+              <rect x="48" y="90" width="312" height="186" rx="4" fill="#E8DCC4" stroke="#18181B" stroke-width="2.5"/>
+
+              <!-- Left Open Cream Page -->
+              <path d="M56 96 C 110 86, 165 88, 204 102 L 204 270 C 160 258, 108 258, 56 268 Z" fill="#FFFDF7" stroke="#18181B" stroke-width="2.8" stroke-linejoin="round"/>
+              <!-- Right Open Cream Page -->
+              <path d="M352 96 C 298 86, 243 88, 204 102 L 204 270 C 248 258, 300 258, 352 268 Z" fill="#FFFDF7" stroke="#18181B" stroke-width="2.8" stroke-linejoin="round"/>
+
+              <!-- Animated Fluttering Top Page Corner -->
+              <g class="book-flutter-page">
+                <path d="M204 102 C 245 86, 294 82, 344 90 L 344 256 C 296 248, 246 254, 204 270 Z" fill="#F7F2E7" stroke="#18181B" stroke-width="2.4" stroke-linejoin="round"/>
+                <!-- Ruled Ink Lines on Right Page -->
+                <path d="M224 124 H316 M224 144 H304 M224 164 H322 M224 184 H292 M224 204 H314" stroke="#1D4ED8" stroke-opacity="0.35" stroke-width="2.2" stroke-linecap="round"/>
+                <!-- Highlighted Definition Box Sketch -->
+                <rect x="224" y="130" width="84" height="22" rx="3" fill="#E9B44C" stroke="#18181B" stroke-width="2"/>
+                <path d="M232 141 H296" stroke="#18181B" stroke-width="2.4" stroke-linecap="round"/>
+                <!-- Hand-drawn Margin Star on Right Page -->
+                <path d="M312 222 L315 230 L323 232 L315 235 L312 243 L309 235 L301 232 L309 230 Z" fill="#D95D39" stroke="#18181B" stroke-width="1.8"/>
+              </g>
+
+              <!-- Left Page Ruled Lines & Mini Cutout Sketch -->
+              <path d="M74 126 H178 M74 148 H164 M74 170 H182 M74 192 H152 M74 214 H174 M74 236 H144" stroke="#18181B" stroke-opacity="0.25" stroke-width="2.2" stroke-linecap="round"/>
+              <rect x="74" y="114" width="52" height="24" rx="2" fill="#2D6A4F" stroke="#18181B" stroke-width="2" transform="rotate(-2 100 126)"/>
+              <text x="84" y="131" fill="#FFFDF7" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="13" transform="rotate(-2 100 126)">A–Z</text>
+              <!-- Circled ink doodle on left page -->
+              <ellipse cx="144" cy="192" rx="22" ry="11" stroke="#D62828" stroke-width="2.2" stroke-dasharray="4 3" transform="rotate(-6 144 192)"/>
+
+              <!-- Crimson Ribbon Bookmark Swaying -->
+              <g class="book-ribbon">
+                <path d="M198 102 L210 102 L210 302 L204 290 L198 302 Z" fill="#D62828" stroke="#18181B" stroke-width="2.2" stroke-linejoin="round"/>
+              </g>
+
+              <!-- Floating Cutout Letter Stickers Above the Book -->
+              <g class="float-tile-a">
+                <rect x="72" y="24" width="44" height="44" rx="4" fill="#E9B44C" stroke="#18181B" stroke-width="2.6" transform="rotate(-9 94 46)"/>
+                <text x="86" y="55" fill="#18181B" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="24" transform="rotate(-9 94 46)">A</text>
+              </g>
+
+              <g class="float-tile-b">
+                <rect x="178" y="12" width="70" height="36" rx="4" fill="#1D4ED8" stroke="#18181B" stroke-width="2.6" transform="rotate(4 213 30)"/>
+                <text x="191" y="36" fill="#FFFDF7" font-family="Space Mono, monospace" font-weight="700" font-size="15" transform="rotate(4 213 30)">word</text>
+              </g>
+
+              <g class="float-tile-c">
+                <rect x="296" y="28" width="42" height="42" rx="4" fill="#D95D39" stroke="#18181B" stroke-width="2.6" transform="rotate(11 317 49)"/>
+                <text x="309" y="57" fill="#18181B" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="24" transform="rotate(11 317 49)">Z</text>
+              </g>
+
+              <!-- Hand-Drawn Dashed Loops & Spark Starbursts -->
+              <path class="draw-stroke-loop" d="M122 50 C 142 36, 154 58, 174 44" stroke="#18181B" stroke-width="2.2" stroke-dasharray="5 4" stroke-linecap="round"/>
+              <path class="draw-stroke-loop" d="M254 34 C 272 24, 282 48, 294 42" stroke="#18181B" stroke-width="2.2" stroke-dasharray="5 4" stroke-linecap="round"/>
+
+              <!-- Sketched Wooden Pencil Resting on Lower Right -->
+              <g class="pencil-bob" transform="translate(274, 224) rotate(-24)">
+                <rect x="0" y="0" width="96" height="16" rx="2" fill="#E9B44C" stroke="#18181B" stroke-width="2.4"/>
+                <rect x="82" y="0" width="14" height="16" fill="#D62828" stroke="#18181B" stroke-width="2.4"/>
+                <rect x="74" y="0" width="8" height="16" fill="#E8DCC4" stroke="#18181B" stroke-width="2.2"/>
+                <polygon points="0,0 -18,8 0,16" fill="#F7F2E7" stroke="#18181B" stroke-width="2.4" stroke-linejoin="round"/>
+                <polygon points="-11,5 -18,8 -11,11" fill="#18181B"/>
+              </g>
+
+              <!-- Crisp Ink Starbursts -->
+              <g class="ink-twinkle-1">
+                <path d="M40 46 L42 54 L50 56 L42 58 L40 66 L38 58 L30 56 L38 54 Z" fill="#2D6A4F" stroke="#18181B" stroke-width="1.8"/>
+              </g>
+              <g class="ink-twinkle-2">
+                <path d="M380 120 L382 127 L389 129 L382 131 L380 138 L378 131 L371 129 L378 127 Z" fill="#E9B44C" stroke="#18181B" stroke-width="1.8"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Divider Banner: Choose What You Want to Do -->
+        <div class="cover-prompt-band">
+          <div class="cover-prompt-left">
+            <span class="prompt-kicker">DESK STATIONS</span>
+            <h2 class="cover-prompt-title">What would you like to do today?</h2>
+          </div>
+          <div class="cover-prompt-arrow" aria-hidden="true">
+            <span class="hand-note-accent">Choose a card to open</span>
+            <svg viewBox="0 0 64 36" fill="none" class="prompt-arrow-svg">
+              <path d="M4 10 C 24 6, 44 12, 52 28" stroke="#D62828" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="5 4"/>
+              <path d="M43 24 L53 30 L57 18" stroke="#D62828" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- 5 Interactive Scrapbook Choice Cards -->
+        <div class="choice-cards-grid" role="navigation" aria-label="Dictionary Actions">
+          <!-- Choice 01: Search a Word -->
+          <button type="button" class="choice-card card-cobalt" data-action="search">
+            <span class="tape-strip tape-mustard card-tape" aria-hidden="true"></span>
+            <span class="card-num">01</span>
+            <div class="card-illustration">
+              <svg viewBox="0 0 120 78" fill="none" class="card-svg-art">
+                <rect x="10" y="18" width="96" height="48" rx="3" fill="#FFFDF7" stroke="#18181B" stroke-width="2.4"/>
+                <path d="M20 34 H72 M20 46 H58" stroke="#1D4ED8" stroke-opacity="0.3" stroke-width="2.2" stroke-linecap="round"/>
+                <rect x="20" y="28" width="38" height="12" fill="#E9B44C" stroke="#18181B" stroke-width="1.8"/>
+                <g class="art-search-lens">
+                  <circle cx="76" cy="40" r="16" fill="#F7F2E7" stroke="#18181B" stroke-width="2.8"/>
+                  <path d="M88 52 L104 68" stroke="#18181B" stroke-width="4.2" stroke-linecap="round"/>
+                  <path d="M70 34 Q76 30 82 34" stroke="#1D4ED8" stroke-width="2.2" stroke-linecap="round"/>
+                </g>
+              </svg>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Search a Word</h3>
+              <p class="card-desc">Look up definitions, synonyms, antonyms &amp; examples with live Trie prefix picks.</p>
+              <span class="card-hand-tag">HashMap + Trie &rarr;</span>
+            </div>
+          </button>
+
+          <!-- Choice 02: Browse A-Z Binder -->
+          <button type="button" class="choice-card card-mustard" data-action="browse">
+            <span class="tape-strip tape-terracotta card-tape" aria-hidden="true"></span>
+            <span class="card-num">02</span>
+            <div class="card-illustration">
+              <svg viewBox="0 0 120 78" fill="none" class="card-svg-art">
+                <g class="art-binder-back">
+                  <rect x="18" y="12" width="26" height="14" rx="2" fill="#2D6A4F" stroke="#18181B" stroke-width="2.2"/>
+                  <rect x="46" y="12" width="26" height="14" rx="2" fill="#1D4ED8" stroke="#18181B" stroke-width="2.2"/>
+                  <rect x="74" y="12" width="26" height="14" rx="2" fill="#D62828" stroke="#18181B" stroke-width="2.2"/>
+                </g>
+                <rect x="14" y="22" width="92" height="48" rx="3" fill="#FFFDF7" stroke="#18181B" stroke-width="2.5"/>
+                <text x="25" y="42" fill="#18181B" font-family="Space Mono, monospace" font-weight="700" font-size="11">A  B  C  D</text>
+                <path d="M25 50 H92 M25 59 H78" stroke="#18181B" stroke-opacity="0.35" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Browse A&ndash;Z Binder</h3>
+              <p class="card-desc">Flip through all entries alphabetically by letter, 40 index cards per page.</p>
+              <span class="card-hand-tag">Sorted TreeMap &rarr;</span>
+            </div>
+          </button>
+
+          <!-- Choice 03: Add a New Word -->
+          <button type="button" class="choice-card card-green" data-action="add">
+            <span class="tape-strip tape-green card-tape" aria-hidden="true"></span>
+            <span class="card-num">03</span>
+            <div class="card-illustration">
+              <svg viewBox="0 0 120 78" fill="none" class="card-svg-art">
+                <rect x="14" y="18" width="80" height="50" rx="3" fill="#FFFDF7" stroke="#18181B" stroke-width="2.4"/>
+                <path d="M24 34 H70 M24 46 H62 M24 58 H54" stroke="#18181B" stroke-opacity="0.28" stroke-width="2.2" stroke-linecap="round"/>
+                <g class="art-pen-nib" transform="translate(68, 12) rotate(22)">
+                  <rect x="0" y="0" width="12" height="36" rx="2" fill="#2D6A4F" stroke="#18181B" stroke-width="2.2"/>
+                  <polygon points="0,36 6,50 12,36" fill="#E9B44C" stroke="#18181B" stroke-width="2.2"/>
+                </g>
+                <circle cx="96" cy="54" r="14" fill="#2D6A4F" stroke="#18181B" stroke-width="2.4"/>
+                <path d="M96 47 V61 M89 54 H103" stroke="#FFFDF7" stroke-width="2.8" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Add a New Word</h3>
+              <p class="card-desc">Craft a new custom word card and save it separately in your user file.</p>
+              <span class="card-hand-tag">Word Workshop &rarr;</span>
+            </div>
+          </button>
+
+          <!-- Choice 04: Random Word Discovery -->
+          <button type="button" class="choice-card card-terracotta" data-action="random">
+            <span class="tape-strip tape-cobalt card-tape" aria-hidden="true"></span>
+            <span class="card-num">04</span>
+            <div class="card-illustration">
+              <svg viewBox="0 0 120 78" fill="none" class="card-svg-art">
+                <rect x="20" y="24" width="50" height="38" rx="3" fill="#E8DCC4" stroke="#18181B" stroke-width="2.2" transform="rotate(-8 45 43)"/>
+                <rect x="34" y="18" width="52" height="40" rx="3" fill="#FFFDF7" stroke="#18181B" stroke-width="2.4" transform="rotate(4 60 38)"/>
+                <g class="art-dice-spin">
+                  <rect x="64" y="24" width="32" height="32" rx="5" fill="#D95D39" stroke="#18181B" stroke-width="2.5"/>
+                  <circle cx="73" cy="33" r="2.6" fill="#18181B"/>
+                  <circle cx="87" cy="33" r="2.6" fill="#18181B"/>
+                  <circle cx="80" cy="40" r="2.6" fill="#18181B"/>
+                  <circle cx="73" cy="47" r="2.6" fill="#18181B"/>
+                  <circle cx="87" cy="47" r="2.6" fill="#18181B"/>
+                </g>
+              </svg>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Random Word</h3>
+              <p class="card-desc">Shuffle the deck and discover a surprise dictionary entry right away.</p>
+              <span class="card-hand-tag">RandomWord &rarr;</span>
+            </div>
+          </button>
+
+          <!-- Choice 05: Search History & Manage Words -->
+          <button type="button" class="choice-card card-crimson" data-action="history">
+            <span class="tape-strip tape-mustard card-tape" aria-hidden="true"></span>
+            <span class="card-num">05</span>
+            <div class="card-illustration">
+              <svg viewBox="0 0 120 78" fill="none" class="card-svg-art">
+                <g class="art-slip-swing">
+                  <path d="M30 14 H90 V64 L82 58 L74 64 L66 58 L58 64 L50 58 L42 64 L30 58 Z" fill="#FFFDF7" stroke="#18181B" stroke-width="2.4" stroke-linejoin="round"/>
+                  <path d="M40 28 H80 M40 39 H72 M40 50 H66" stroke="#18181B" stroke-width="2.2" stroke-linecap="round"/>
+                  <circle cx="60" cy="14" r="6" fill="#D62828" stroke="#18181B" stroke-width="2"/>
+                </g>
+              </svg>
+            </div>
+            <div class="card-body">
+              <div class="card-title-row">
+                <h3 class="card-title">Search History</h3>
+                <span class="cover-history-pill" id="cover-history-count">0 saved</span>
+              </div>
+              <p class="card-desc">Reopen recent lookups from your pinned slip or look up words to remove.</p>
+              <span class="card-hand-tag">Local History &rarr;</span>
+            </div>
+          </button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       STAGE 2: INTERACTIVE DICTIONARY STUDIO WORKSPACE
+       ========================================================= -->
+  <div id="studio-view" class="desk-canvas hidden">
+    <!-- Studio Header with Back to Front Cover & Live Postage Stamps -->
+    <header class="scrapbook-header studio-header">
+      <div class="studio-header-left">
+        <button type="button" class="btn-tactile btn-cream btn-back-cover" id="btn-back-cover">
+          <svg class="btn-doodle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 12H5M11 18l-6-6 6-6"/>
+          </svg>
+          <span>Front Cover</span>
+        </button>
+
+        <div class="brand-mini">
+          <span class="cutout-tile tile-ink tile-mini">DICTIONARY</span>
+          <span class="cutout-tile tile-crimson tile-mini">STUDIO</span>
+        </div>
+      </div>
+
+      <div class="header-stamps">
+        <div class="postage-stamp stamp-cobalt" title="Live distinct words from DictionaryManager">
+          <div class="stamp-inner">
+            <span class="stamp-label">WORDS</span>
+            <strong class="stamp-value" id="stat-words">&mdash;</strong>
+            <span class="stamp-sub">distinct</span>
+          </div>
+        </div>
+
+        <div class="postage-stamp stamp-green" title="Live total meanings/senses from DictionaryManager">
+          <div class="stamp-inner">
+            <span class="stamp-label">MEANINGS</span>
+            <strong class="stamp-value" id="stat-meanings">&mdash;</strong>
+            <span class="stamp-sub">senses</span>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button type="button" class="btn-tactile btn-terracotta" id="btn-random" title="Pick a random word using Java RandomWord">
+            <svg class="btn-doodle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="3"/>
+              <circle cx="8.5" cy="8.5" r="1.3" fill="currentColor"/>
+              <circle cx="15.5" cy="8.5" r="1.3" fill="currentColor"/>
+              <circle cx="12" cy="12" r="1.3" fill="currentColor"/>
+              <circle cx="8.5" cy="15.5" r="1.3" fill="currentColor"/>
+              <circle cx="15.5" cy="15.5" r="1.3" fill="currentColor"/>
+            </svg>
+            <span>Random Word</span>
+          </button>
+
+          <button type="button" class="btn-tactile btn-green" id="btn-open-add">
+            <svg class="btn-doodle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+              <path d="M12 5v14M5 12h14"/>
+            </svg>
+            <span>Add Word</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Search Bar + Live Trie Prefix Strip -->
+    <section class="hero-search-section" aria-label="Dictionary Search">
+      <div class="search-margin-hint" aria-hidden="true">
+        <span class="hand-hint-text">Type for live Trie prefix picks!</span>
+        <svg class="doodle-arrow-svg" viewBox="0 0 76 42" fill="none">
+          <path d="M6 10 C 26 4, 48 12, 62 32" stroke="#18181B" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="4 3"/>
+          <path d="M52 31 L 64 34 L 65 21" stroke="#18181B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <div class="search-card-wrapper">
+        <div class="tape-strip tape-terracotta search-tape-tl" aria-hidden="true"></div>
+        <div class="tape-strip tape-mustard search-tape-tr" aria-hidden="true"></div>
+
+        <form id="search-form" class="search-bar-box" autocomplete="off">
+          <div class="search-input-wrap">
+            <svg class="doodle-magnifier" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="7.5" stroke="#18181B" stroke-width="2.5" stroke-dasharray="46 3"/>
+              <path d="M17.5 17.5 L24.5 24.5" stroke="#18181B" stroke-width="3" stroke-linecap="round"/>
+              <path d="M9.5 8.5 Q 12 7 14.5 8.5" stroke="#D62828" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            <input
+              type="text"
+              id="search-input"
+              class="search-input"
+              placeholder="Look up a word... try &quot;run&quot;, &quot;apple&quot;, &quot;good&quot;, or type &quot;app&quot;"
+              aria-label="Search dictionary word"
+              aria-autocomplete="list"
+              aria-controls="trie-dropdown"
+              aria-expanded="false"
+            >
+            <button type="button" id="btn-clear-search" class="clear-search-btn hidden" aria-label="Clear search">&times;</button>
+          </div>
+          <button type="submit" class="btn-tactile btn-cobalt search-submit-btn">
+            <span>Look Up</span>
+            <svg class="btn-doodle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6"/>
+            </svg>
+          </button>
+        </form>
+
+        <!-- Live Trie Suggestions Taped Notepad Strip -->
+        <div id="trie-dropdown" class="trie-strip hidden" role="listbox" aria-label="Trie prefix suggestions">
+          <div class="trie-strip-header">
+            <span class="trie-badge">TRIE SUGGESTIONS (MAX 10)</span>
+            <span class="trie-hint" id="trie-status-label">&uarr;&darr; to pick &bull; Enter to open</span>
+          </div>
+          <ul id="trie-list" class="trie-list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Desk Workspace Grid: Left Spiral Notebook + Right Pinned Receipt Slip -->
+    <div class="workspace-grid">
+      <main class="notebook-folio">
+        <div class="spiral-spine" aria-hidden="true"></div>
+
+        <!-- Binder Folder Tabs -->
+        <nav class="binder-tabs" aria-label="Workspace modes">
+          <button type="button" class="binder-tab active" id="tab-lookup" data-view="lookup">
+            <svg class="tab-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M4 3h9l4 4v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/>
+              <path d="M7 9h6M7 13h4"/>
+            </svg>
+            <span>Word Definition</span>
+            <svg class="tab-underline-svg" viewBox="0 0 100 8" fill="none" aria-hidden="true">
+              <path class="draw-stroke" d="M2 5 Q 25 1, 50 5 T 98 4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </button>
+
+          <button type="button" class="binder-tab" id="tab-browse" data-view="browse">
+            <svg class="tab-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="3" y="3" width="14" height="14" rx="2"/>
+              <path d="M7 8h6M7 12h6"/>
+            </svg>
+            <span>A&ndash;Z Index Binder</span>
+            <svg class="tab-underline-svg" viewBox="0 0 100 8" fill="none" aria-hidden="true">
+              <path class="draw-stroke" d="M2 5 Q 25 1, 50 5 T 98 4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </nav>
+
+        <!-- Notebook Page Container -->
+        <div class="notebook-sheet" id="notebook-sheet">
+          <!-- VIEW 1: WORD DEFINITION COLLAGE -->
+          <section id="view-lookup" class="workspace-view active" aria-live="polite">
+            <div id="lookup-welcome" class="welcome-collage">
+              <div class="doodle-stars-corner" aria-hidden="true">
+                <svg viewBox="0 0 60 60" fill="none">
+                  <path d="M18 6 L20 15 L29 17 L20 19 L18 28 L16 19 L7 17 L16 15 Z" fill="#E9B44C" stroke="#18181B" stroke-width="1.8"/>
+                  <path d="M44 30 L45.5 36 L51.5 37.5 L45.5 39 L44 45 L42.5 39 L36.5 37.5 L42.5 36 Z" fill="#D95D39" stroke="#18181B" stroke-width="1.6"/>
+                </svg>
+              </div>
+              <div class="welcome-badge">SEARCH DESK READY</div>
+              <h2 class="welcome-title">Type above or pick a word sticker.</h2>
+              <p class="welcome-copy">
+                As you type, the live Java <code>Trie</code> drops down up to 10 prefix suggestions.
+                Press Enter or click any cutout below to pin its definition card here.
+              </p>
+
+              <div class="quick-stickers-block">
+                <span class="hand-label">Popular multi-sense samples:</span>
+                <div class="sticker-row">
+                  <button type="button" class="word-sticker sticker-mustard" data-word="run">run</button>
+                  <button type="button" class="word-sticker sticker-crimson" data-word="apple">apple</button>
+                  <button type="button" class="word-sticker sticker-green" data-word="good">good</button>
+                  <button type="button" class="word-sticker sticker-cobalt" data-word="doodle">doodle</button>
+                  <button type="button" class="word-sticker sticker-terracotta" data-word="scrapbook">scrapbook</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Active Word Definition Collage (populated by app.js) -->
+            <div id="definition-stage" class="definition-stage hidden"></div>
+          </section>
+
+          <!-- VIEW 2: ALPHABETICAL BROWSER (A-Z BINDER TABS) -->
+          <section id="view-browse" class="workspace-view hidden" aria-label="Alphabetical Dictionary Browser">
+            <div class="browse-header-band">
+              <div>
+                <h2 class="browse-heading">A&ndash;Z Binder Index</h2>
+                <p class="browse-sub">40 entries per page &bull; Ordered by Java TreeMap</p>
+              </div>
+              <div class="browse-meta-pill" id="browse-meta-pill">Loading index...</div>
+            </div>
+
+            <div class="az-tabs-strip" id="az-tabs-strip" role="tablist" aria-label="Filter by starting letter"></div>
+            <div class="browse-cards-grid" id="browse-cards-grid"></div>
+
+            <div class="browse-pagination" id="browse-pagination">
+              <button type="button" class="btn-tactile btn-cream" id="btn-prev-page">
+                &larr; Prev Page
+              </button>
+              <div class="page-indicator-box">
+                <span id="page-indicator-text">Page 1 of 1</span>
+                <form id="page-jump-form" class="page-jump-form">
+                  <label for="page-jump-input" class="sr-only">Jump to page</label>
+                  <input type="number" id="page-jump-input" min="1" class="page-jump-input" placeholder="#">
+                  <button type="submit" class="btn-mini">Go</button>
+                </form>
+              </div>
+              <button type="button" class="btn-tactile btn-cream" id="btn-next-page">
+                Next Page &rarr;
+              </button>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <!-- Pinned Persistent Search History Margin Slip -->
+      <aside class="history-slip-column" aria-label="Persistent Search History">
+        <div class="history-receipt-slip" id="history-receipt-slip">
+          <div class="pushpin-doodle" aria-hidden="true">
+            <svg viewBox="0 0 36 36" fill="none">
+              <circle cx="18" cy="14" r="10" fill="#D62828" stroke="#18181B" stroke-width="2.4"/>
+              <circle cx="15" cy="11" r="2.5" fill="#FFFDF7"/>
+              <path d="M18 24 L18 33" stroke="#18181B" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="tape-strip tape-mustard slip-tape" aria-hidden="true"></div>
+
+          <div class="slip-header">
+            <h2 class="slip-title">Search History</h2>
+            <div class="slip-counters">
+              <span class="mono-chip" id="stat-total-searches" title="Total recorded searches">0 total</span>
+              <span class="mono-chip chip-user" id="stat-user-added" title="Custom user-added words">0 added</span>
+            </div>
+          </div>
+
+          <div class="slip-divider" aria-hidden="true"></div>
+
+          <ul id="history-list" class="history-list">
+            <li class="history-empty">No recent searches yet.</li>
+          </ul>
+
+          <div class="slip-footer">
+            <span class="slip-file-note">Saved in data/search_history.txt</span>
+            <button type="button" class="btn-link-danger" id="btn-clear-history">Clear slip</button>
+          </div>
+
+          <svg class="receipt-tear" viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true">
+            <polygon points="0,0 300,0 300,6 290,14 280,4 270,14 260,4 250,14 240,4 230,14 220,4 210,14 200,4 190,14 180,4 170,14 160,4 150,14 140,4 130,14 120,4 110,14 100,4 90,14 80,4 70,14 60,4 50,14 40,4 30,14 20,4 10,14 0,6" fill="#FFFDF7" stroke="#18181B" stroke-width="2"/>
+          </svg>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- ADD WORD MODAL (Paper Cutout Workshop) -->
+  <div id="add-modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="add-modal-title">
+    <div class="paper-modal modal-add">
+      <div class="tape-strip tape-green modal-tape" aria-hidden="true"></div>
+      <div class="modal-header">
+        <div>
+          <span class="modal-kicker">USER ADDITION WORKSHOP</span>
+          <h2 id="add-modal-title" class="modal-title">Craft a New Word Card</h2>
+        </div>
+        <button type="button" class="modal-close-btn" id="btn-close-add" aria-label="Close modal">&times;</button>
+      </div>
+
+      <p class="modal-note">
+        Updates live Java structures (<code>HashMap</code>, <code>TreeMap</code>, <code>Trie</code>) and appends to
+        <code>data/user_words.csv</code>. Original WordNet cache stays untouched.
+      </p>
+
+      <form id="add-word-form" class="workshop-form" novalidate>
+        <div class="form-row">
+          <label for="input-word" class="field-label">Word <span class="req">*</span></label>
+          <input type="text" id="input-word" class="paper-input" placeholder="e.g., doodlecraft" required>
+          <span class="field-hint">Letters, spaces, apostrophes, or hyphens only.</span>
+        </div>
+
+        <div class="form-row">
+          <label for="input-pos" class="field-label">Part of Speech</label>
+          <div class="pos-quick-pills" id="pos-quick-pills">
+            <button type="button" class="pos-pill" data-pos="Noun">Noun</button>
+            <button type="button" class="pos-pill" data-pos="Verb">Verb</button>
+            <button type="button" class="pos-pill" data-pos="Adjective">Adjective</button>
+            <button type="button" class="pos-pill" data-pos="Adverb">Adverb</button>
+            <button type="button" class="pos-pill" data-pos="Other">Other</button>
+          </div>
+          <input type="text" id="input-pos" class="paper-input" placeholder="Noun, Verb, Adjective...">
+        </div>
+
+        <div class="form-row">
+          <label for="input-meaning" class="field-label">Meaning / Definition <span class="req">*</span></label>
+          <textarea id="input-meaning" class="paper-input paper-textarea" rows="3" placeholder="Write a clear definition..." required></textarea>
+        </div>
+
+        <div class="form-two-col">
+          <div class="form-row">
+            <label for="input-synonyms" class="field-label">Synonyms <span class="opt">(optional)</span></label>
+            <input type="text" id="input-synonyms" class="paper-input" placeholder="comma-separated">
+          </div>
+          <div class="form-row">
+            <label for="input-antonyms" class="field-label">Antonyms <span class="opt">(optional)</span></label>
+            <input type="text" id="input-antonyms" class="paper-input" placeholder="comma-separated">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label for="input-example" class="field-label">Example Sentence <span class="opt">(optional)</span></label>
+          <input type="text" id="input-example" class="paper-input" placeholder="Use the word in a sentence...">
+        </div>
+
+        <div id="add-form-error" class="form-error hidden" role="alert"></div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn-tactile btn-cream" id="btn-cancel-add">Cancel</button>
+          <button type="submit" class="btn-tactile btn-green" id="btn-submit-add">Save Word Card</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- REMOVE WORD CONFIRMATION MODAL -->
+  <div id="remove-modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="remove-modal-title">
+    <div class="paper-modal modal-remove">
+      <div class="tape-strip tape-crimson modal-tape" aria-hidden="true"></div>
+      <div class="modal-header">
+        <div>
+          <span class="modal-kicker kicker-danger">CONFIRM REMOVAL</span>
+          <h2 id="remove-modal-title" class="modal-title">Remove &ldquo;<span id="remove-target-word"></span>&rdquo;?</h2>
+        </div>
+        <button type="button" class="modal-close-btn" id="btn-close-remove" aria-label="Close modal">&times;</button>
+      </div>
+
+      <div class="sticky-callout callout-warning">
+        <strong>Original WordNet Dataset Preserved:</strong>
+        This removes the word from your live session and logs a <code>REMOVE</code> entry in
+        <code>data/user_words.csv</code>. Your original WordNet&nbsp;3.0 files and <code>data/dictionary.csv</code>
+        remain completely untouched.
+      </div>
+
+      <div id="remove-form-error" class="form-error hidden" role="alert"></div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-tactile btn-cream" id="btn-cancel-remove">Keep Word</button>
+        <button type="button" class="btn-tactile btn-crimson" id="btn-confirm-remove">Yes, Remove Word</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tactile Toast Stack -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
