@@ -561,7 +561,7 @@
           </ul>
 
           <div class="slip-footer">
-            <span class="slip-file-note">Saved in data/search_history.txt</span>
+            <span class="slip-file-note">Saved in DATA_DIR/search_history.txt</span>
             <button type="button" class="btn-link-danger" id="btn-clear-history">Clear slip</button>
           </div>
 
@@ -587,7 +587,7 @@
 
       <p class="modal-note">
         Updates live Java structures (<code>HashMap</code>, <code>TreeMap</code>, <code>Trie</code>) and appends to
-        <code>data/user_words.csv</code>. Original WordNet cache stays untouched.
+        <code>user_words.csv</code> in your configured data directory. Original WordNet cache stays untouched.
       </p>
 
       <form id="add-word-form" class="workshop-form" novalidate>
@@ -655,7 +655,7 @@
       <div class="sticky-callout callout-warning">
         <strong>Original WordNet Dataset Preserved:</strong>
         This removes the word from your live session and logs a <code>REMOVE</code> entry in
-        <code>data/user_words.csv</code>. Your original WordNet&nbsp;3.0 files and <code>data/dictionary.csv</code>
+        <code>user_words.csv</code> in your configured data directory. Your original WordNet&nbsp;3.0 files and <code>data/dictionary.csv</code>
         remain completely untouched.
       </div>
 

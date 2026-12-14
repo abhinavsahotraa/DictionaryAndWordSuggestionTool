@@ -1,2 +1,7 @@
-#TOTAL=9
-unrepresentative
+#TOTAL=31
+hello
+hullo
+hi
+hello
+how-do-you-do
+now

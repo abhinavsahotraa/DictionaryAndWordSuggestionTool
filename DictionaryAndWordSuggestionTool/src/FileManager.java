@@ -22,25 +22,42 @@ public class FileManager {
     private static final Pattern EXAMPLE_PATTERN = Pattern.compile("\"([^\"]+)\"");
 
     private final Path dataDirectory;
+    private final Path sourceDataDirectory;
     private final Path baseFile;
+    private final Path cachedBaseFile;
     private final Path userFile;
     private final Path historyFile;
 
     public FileManager(Path projectDirectory) {
-        dataDirectory = projectDirectory.resolve("data");
-        baseFile = dataDirectory.resolve("dictionary.csv");
+        Path projectRoot = projectDirectory.toAbsolutePath().normalize();
+        sourceDataDirectory = projectRoot.resolve("data");
+        String configuredDataDirectory = System.getenv("DATA_DIR");
+        if (configuredDataDirectory == null || configuredDataDirectory.isBlank()) {
+            dataDirectory = sourceDataDirectory;
+        } else {
+            Path configuredPath = Path.of(configuredDataDirectory);
+            dataDirectory = (configuredPath.isAbsolute()
+                    ? configuredPath : projectRoot.resolve(configuredPath)).normalize();
+        }
+        baseFile = sourceDataDirectory.resolve("dictionary.csv");
+        cachedBaseFile = dataDirectory.resolve("dictionary.csv");
         userFile = dataDirectory.resolve("user_words.csv");
         historyFile = dataDirectory.resolve("search_history.txt");
     }
 
     public void loadDictionary(DictionaryManager manager) throws IOException {
         Files.createDirectories(dataDirectory);
-        boolean loadedCache = Files.isRegularFile(baseFile) && hasDataRows(baseFile);
-        if (loadedCache) {
-            loadBaseCsv(manager);
+        if (Files.isRegularFile(baseFile) && hasDataRows(baseFile)) {
+            loadBaseCsv(manager, baseFile);
+        } else if (Files.isRegularFile(cachedBaseFile) && hasDataRows(cachedBaseFile)) {
+            loadBaseCsv(manager, cachedBaseFile);
         } else {
             loadWordNet(manager);
-            saveBaseDictionary(manager);
+            saveBaseDictionary(manager, cachedBaseFile);
+        }
+        ensurePatchHeader();
+        if (!Files.exists(historyFile)) {
+            saveSearchHistory(List.of(), 0);
         }
         loadUserChanges(manager);
     }
@@ -51,8 +68,8 @@ public class FileManager {
         }
     }
 
-    private void loadBaseCsv(DictionaryManager manager) throws IOException {
-        readDictionaryCsv(baseFile, (word, sense) -> {
+    private void loadBaseCsv(DictionaryManager manager, Path dictionaryFile) throws IOException {
+        readDictionaryCsv(dictionaryFile, (word, sense) -> {
             DictionaryEntry entry = new DictionaryEntry(word);
             entry.addSense(sense);
             manager.addBaseEntry(entry);
@@ -143,9 +160,9 @@ public class FileManager {
 
     private Path findWordNetDirectory() {
         List<Path> candidates = List.of(
-                dataDirectory.resolve("WordNet-3.0/dict"),
-                dataDirectory.resolve("WordNet-3.1/dict"),
-                dataDirectory.resolve("dict"));
+                sourceDataDirectory.resolve("WordNet-3.0/dict"),
+                sourceDataDirectory.resolve("WordNet-3.1/dict"),
+                sourceDataDirectory.resolve("dict"));
         for (Path candidate : candidates) {
             if (Files.isRegularFile(candidate.resolve("data.noun"))
                     && Files.isRegularFile(candidate.resolve("data.verb"))
@@ -253,8 +270,8 @@ public class FileManager {
         }
     }
 
-    private void saveBaseDictionary(DictionaryManager manager) throws IOException {
-        try (BufferedWriter writer = Files.newBufferedWriter(baseFile, StandardCharsets.UTF_8)) {
+    private void saveBaseDictionary(DictionaryManager manager, Path destination) throws IOException {
+        try (BufferedWriter writer = Files.newBufferedWriter(destination, StandardCharsets.UTF_8)) {
             writeCsvRow(writer, Arrays.asList(BASE_HEADER));
             for (DictionaryEntry entry : manager.getAllEntries()) {
                 for (DictionaryEntry.Sense sense : entry.getSenses()) {

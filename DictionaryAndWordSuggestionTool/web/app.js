@@ -816,7 +816,7 @@
 
     closeRemoveModal();
     if (data.stats) applyStats(data.stats);
-    showToast(`Removed "${word}" (recorded in data/user_words.csv).`, "danger");
+    showToast(`Removed "${word}" (recorded in user_words.csv).`, "danger");
 
     state.currentEntry = null;
     el.definitionStage.classList.add("hidden");

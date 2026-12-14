@@ -21,7 +21,7 @@ import java.util.Set;
 import java.util.concurrent.Executors;
 
 public class WebServer {
-    private static final int DEFAULT_PORT = 8080;
+    private static final int DEFAULT_PORT = 10000;
     private static final int PAGE_SIZE = 40;
     private static final int SUGGEST_LIMIT = 10;
     private static final int MAX_BODY_BYTES = 64 * 1024;
@@ -42,26 +42,42 @@ public class WebServer {
     }
 
     public static void main(String[] args) {
-        int port = DEFAULT_PORT;
-        if (args.length > 0) {
-            try {
-                port = Integer.parseInt(args[0]);
-            } catch (NumberFormatException exception) {
-                System.err.println("Invalid port '" + args[0] + "', using default " + DEFAULT_PORT + ".");
-            }
+        int port;
+        try {
+            port = resolvePort(args);
+        } catch (IllegalArgumentException exception) {
+            System.err.println("Failed to start WebServer: " + exception.getMessage());
+            System.exit(1);
+            return;
         }
 
         try {
             WebServer app = new WebServer(Path.of("."));
             app.start(port);
-        } catch (IOException exception) {
+        } catch (IOException | RuntimeException exception) {
             System.err.println("Failed to start WebServer: " + exception.getMessage());
             System.exit(1);
         }
     }
 
+    private static int resolvePort(String[] args) {
+        String configuredPort = args.length > 0 ? args[0] : System.getenv("PORT");
+        if (configuredPort == null || configuredPort.isBlank()) {
+            return DEFAULT_PORT;
+        }
+        try {
+            int port = Integer.parseInt(configuredPort);
+            if (port < 1 || port > 65535) {
+                throw new IllegalArgumentException("Port must be between 1 and 65535: " + configuredPort);
+            }
+            return port;
+        } catch (NumberFormatException exception) {
+            throw new IllegalArgumentException("Invalid PORT value '" + configuredPort + "'.", exception);
+        }
+    }
+
     public void start(int port) throws IOException {
-        HttpServer server = HttpServer.create(new InetSocketAddress(port), 0);
+        HttpServer server = HttpServer.create(new InetSocketAddress("0.0.0.0", port), 0);
         server.createContext("/api/search", this::handleSearch);
         server.createContext("/api/suggest", this::handleSuggest);
         server.createContext("/api/browse", this::handleBrowse);
@@ -78,7 +94,7 @@ public class WebServer {
             System.out.println("Loaded " + dictionary.getWordCount() + " distinct words and "
                     + dictionary.getSenseCount() + " meanings.");
         }
-        System.out.println("Serving web/ at http://localhost:" + port);
+        System.out.println("Serving web/ on 0.0.0.0:" + port);
         System.out.println("Press Ctrl+C to stop.");
     }
 
@@ -366,7 +382,7 @@ public class WebServer {
         json.append("\"word\":").append(jsonString(removedDisplayWord)).append(',');
         json.append("\"normalized\":").append(jsonString(DictionaryManager.normalize(word))).append(',');
         json.append("\"note\":").append(jsonString(
-                "Removed from live dictionary and recorded in data/user_words.csv. Original WordNet dataset remains untouched.")).append(',');
+                "Removed from live dictionary and recorded in user_words.csv. Original WordNet dataset remains untouched.")).append(',');
         json.append("\"stats\":").append(statsJson);
         json.append('}');
         sendJson(exchange, 200, json.toString());

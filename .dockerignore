@@ -1,0 +1,10 @@
+.git
+.DS_Store
+**/.DS_Store
+**/*.class
+**/out/
+DictionaryAndWordSuggestionTool/data/*.zip
+DictionaryAndWordSuggestionTool/data/*.tar.gz
+DictionaryAndWordSuggestionTool/data/WordNet-3.0/*
+!DictionaryAndWordSuggestionTool/data/WordNet-3.0/dict/
+!DictionaryAndWordSuggestionTool/data/WordNet-3.0/dict/**
