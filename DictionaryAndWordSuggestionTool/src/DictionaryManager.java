@@ -17,7 +17,8 @@ public class DictionaryManager {
     }
 
     public static boolean isValidWord(String word) {
-        return word != null && word.trim().matches("[\\p{L}]+(?:[ '-][\\p{L}]+)*");
+    return word != null &&
+            VALID_WORD_PATTERN.matcher(word.trim()).matches();
     }
 
     public DictionaryEntry search(String word) {
