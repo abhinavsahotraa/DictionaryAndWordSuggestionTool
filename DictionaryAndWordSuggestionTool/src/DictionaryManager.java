@@ -5,12 +5,16 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.TreeMap;
+import java.util.regex.Pattern;
 
 public class DictionaryManager {
     private final HashMap<String, DictionaryEntry> dictionary = new HashMap<>();
     private final TreeMap<String, DictionaryEntry> alphabetical = new TreeMap<>();
     private final Trie trie = new Trie();
     private final Set<String> userAddedWords = new HashSet<>();
+    
+    private static final Pattern VALID_WORD_PATTERN =
+        Pattern.compile("[\\p{L}]+(?:[ '-][\\p{L}]+)*");
 
     public static String normalize(String word) {
         return word.trim().replace('_', ' ').toLowerCase(java.util.Locale.ROOT);
@@ -19,7 +23,7 @@ public class DictionaryManager {
     public static boolean isValidWord(String word) {
     return word != null &&
             VALID_WORD_PATTERN.matcher(word.trim()).matches();
-    }
+}
 
     public DictionaryEntry search(String word) {
         return dictionary.get(normalize(word));
