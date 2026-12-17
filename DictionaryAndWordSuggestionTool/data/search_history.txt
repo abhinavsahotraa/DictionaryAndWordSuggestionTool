@@ -1,16 +1,1 @@
-#TOTAL=41
-hello
-hullo
-hi
-hello
-how-do-you-do
-now
-run
-hello
-a
-apple
-noun
-name
-king
-run
-good
+#TOTAL=47
